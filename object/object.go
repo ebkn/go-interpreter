@@ -125,7 +125,7 @@ func (a *Array) Inspect() string {
 
 type HashKey struct {
 	Type  ObjectType
-	Value int64
+	Value uint64
 }
 
 func (b *Boolean) HashKey() HashKey {
@@ -166,7 +166,7 @@ func (h *Hash) Inspect() string {
 
 	pairs := []string{}
 	for _, pair := range h.Pairs {
-		pairs = append(pairs, fmt.Sprintf("%s: %s"), pair.Key.Inspect(), pair.Value.Inspect())
+		pairs = append(pairs, fmt.Sprintf("%s: %s", pair.Key.Inspect(), pair.Value.Inspect()))
 	}
 
 	out.WriteString("{")
